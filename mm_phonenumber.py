@@ -17,6 +17,10 @@
 
 import re
 
+
+# Translate Myanmar decimal digits only. The similar-looking letter wa is text.
+_MYANMAR_DIGITS = dict((0x1040 + i, u"%d" % i) for i in range(10))
+
 ##
 ## Thanks http://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000920004PDFE.pdf
 ## https://www.numberingplans.com/?page=plans&sub=phonenr&alpha_2_input=MM&current_page=74
@@ -55,6 +59,8 @@ class MMPhoneNumber():
 	def sanitize_phonenumber(self, phonenumber=None):
 		if phonenumber:
 			phonenumber = phonenumber.strip()
+			if isinstance(phonenumber, type(u"")):
+				phonenumber = phonenumber.translate(_MYANMAR_DIGITS)
 			phonenumber = phonenumber.replace(" ", "")
 			phonenumber = phonenumber.replace("-", "")
 
